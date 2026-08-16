@@ -1,0 +1,80 @@
+export const skillGroups = [
+  {
+    title: "Administration",
+    items: [
+      "Office Administration",
+      "Business Administration",
+      "Administrative Support",
+      "Document Management",
+      "Record Keeping",
+      "Workflow Management",
+      "Calendar Management",
+      "Data Entry",
+    ],
+  },
+  {
+    title: "IT & Systems",
+    items: [
+      "IT Support",
+      "Technical Support",
+      "First-Line Support",
+      "Microsoft 365",
+      "Windows",
+      "Email Configuration",
+      "Remote Support",
+      "Troubleshooting",
+    ],
+  },
+  {
+    title: "Business Platforms",
+    items: [
+      "Google Workspace",
+      "Notion",
+      "HubSpot CRM",
+      "WordPress",
+      "Mailchimp",
+      "Brevo",
+    ],
+  },
+  {
+    title: "Digital",
+    items: [
+      "Digital Marketing",
+      "SEO",
+      "Local SEO",
+      "Email Marketing",
+      "Social Media Marketing",
+      "Website Management",
+      "Content Management",
+      "Google Business Profile",
+    ],
+  },
+  {
+    title: "Business & People",
+    items: [
+      "Client Services",
+      "Customer Service",
+      "Stakeholder Communication",
+      "Recruitment Support",
+      "Onboarding",
+      "Operations",
+      "Project Management",
+    ],
+  },
+  {
+    title: "Creative",
+    items: ["Canva", "Photoshop", "Illustrator", "Content Creation"],
+  },
+  {
+    title: "Security",
+    items: [
+      "Security Operations",
+      "Access Control",
+      "Site Security",
+      "Security Patrols",
+      "Visitor Management",
+      "Incident Reporting",
+      "Health & Safety",
+    ],
+  },
+];

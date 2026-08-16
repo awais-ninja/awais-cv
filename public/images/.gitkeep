@@ -1,0 +1,3 @@
+# Place your professional photograph here as profile.jpg
+# Expected path: /public/images/profile.jpg
+# The site shows initials (AA) until this file exists.
