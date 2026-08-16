@@ -36,6 +36,7 @@ body {
   min-height: 100%;
 }
 
+
 ::selection {
   background: rgba(201, 164, 92, 0.28);
   color: #fff;
@@ -198,6 +199,71 @@ body {
   word-break: break-word;
 }
 
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes logo-loop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes electric-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-star-movement-bottom {
+  animation: star-movement-bottom linear infinite alternate;
+}
+
+.animate-star-movement-top {
+  animation: star-movement-top linear infinite alternate;
+}
+
+.animate-logo-loop {
+  animation: logo-loop linear infinite;
+}
+
+.animate-electric-border {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 164, 92, 0.15),
+    rgba(229, 199, 122, 0.7),
+    rgba(201, 164, 92, 0.15),
+    transparent
+  );
+  background-size: 200% 200%;
+  animation: electric-border 2.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -217,5 +283,12 @@ body {
 
   .card-hover:hover {
     transform: none;
+  }
+
+  .animate-star-movement-bottom,
+  .animate-star-movement-top,
+  .animate-logo-loop,
+  .animate-electric-border {
+    animation: none !important;
   }
 }

@@ -1,5 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import LinkedInIcon from "@/components/LinkedInIcon";
+import ShinyText from "@/components/react-bits/ShinyText";
 import { navigation, site } from "@/data/site";
 import { isLinkedInConfigured } from "@/lib/utils";
 
@@ -12,7 +13,9 @@ export default function Footer() {
       <div className="section-shell flex flex-col gap-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-lg font-semibold text-white">{site.name}</p>
+            <p className="text-lg font-semibold text-white">
+              <ShinyText text={site.name} color="#FFFFFF" shineColor="#E5C77A" speed={3.2} />
+            </p>
             <p className="mt-2 max-w-md text-sm leading-6 text-muted">
               Office Administration • Digital Operations • IT Support
             </p>

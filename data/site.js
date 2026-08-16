@@ -22,12 +22,6 @@ export const site = {
     "Client Services",
     "United Kingdom",
   ],
-  /**
-   * Optional Formspree, Resend proxy or other form endpoint.
-   * Leave empty until a backend is connected.
-   * Can also be set via NEXT_PUBLIC_CONTACT_FORM_ENDPOINT.
-   */
-  contactFormEndpoint: process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT || "",
   positioning: [
     "Office Administration",
     "Digital Operations",

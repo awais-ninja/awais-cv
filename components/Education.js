@@ -1,26 +1,22 @@
 import { education, researchProject } from "@/data/education";
-import Reveal from "@/components/Reveal";
+import FadeContent from "@/components/react-bits/FadeContent";
+import GradientText from "@/components/react-bits/GradientText";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import SectionHeading from "@/components/SectionHeading";
 
 export default function Education() {
   return (
     <section id="education" className="border-b border-edge py-20 sm:py-24">
       <div className="section-shell">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Education"
-            title="Academic foundation in project management and computer science."
-          />
-        </Reveal>
+        <SectionHeading
+          eyebrow="Education"
+          title="Academic foundation in project management and computer science."
+        />
 
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
           {education.map((item, index) => (
-            <Reveal key={item.title} delay={index * 70}>
-              <article
-                className={`card card-hover h-full p-6 sm:p-7 ${
-                  item.featured ? "border-gold/30" : ""
-                }`}
-              >
+            <FadeContent key={item.title} delay={index * 70}>
+              <SpotlightCard className={`h-full p-6 sm:p-7 ${item.featured ? "border-gold/30" : ""}`}>
                 {item.featured ? (
                   <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-gold uppercase">
                     Postgraduate
@@ -48,18 +44,18 @@ export default function Education() {
                     </span>
                   ) : null}
                 </div>
-              </article>
-            </Reveal>
+              </SpotlightCard>
+            </FadeContent>
           ))}
         </div>
 
-        <Reveal className="mt-4" delay={80}>
-          <article className="card p-6 sm:p-8">
+        <FadeContent className="mt-4" delay={80}>
+          <SpotlightCard className="rounded-2xl border-gold/25 p-6 sm:p-8 lg:p-10">
             <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">
               {researchProject.type}
             </p>
-            <h3 className="mt-3 max-w-4xl font-display text-2xl leading-snug text-white sm:text-3xl">
-              {researchProject.title}
+            <h3 className="mt-4 max-w-4xl font-display text-2xl leading-snug sm:text-3xl">
+              <GradientText>{researchProject.title}</GradientText>
             </h3>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-muted sm:text-base">
               {researchProject.description}
@@ -74,8 +70,8 @@ export default function Education() {
                 </li>
               ))}
             </ul>
-          </article>
-        </Reveal>
+          </SpotlightCard>
+        </FadeContent>
       </div>
     </section>
   );

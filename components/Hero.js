@@ -6,8 +6,14 @@ import DownloadCvButton from "@/components/DownloadCvButton";
 import ProfilePortrait from "@/components/ProfilePortrait";
 import LightRays from "@/components/react-bits/LightRays";
 import Magnet from "@/components/react-bits/Magnet";
+import Particles from "@/components/react-bits/Particles";
+import RotatingText from "@/components/react-bits/RotatingText";
 import ShinyText from "@/components/react-bits/ShinyText";
 import SplitText from "@/components/react-bits/SplitText";
+import StarBorder from "@/components/react-bits/StarBorder";
+import TextType from "@/components/react-bits/TextType";
+import TiltedCard from "@/components/react-bits/TiltedCard";
+import TrueFocus from "@/components/react-bits/TrueFocus";
 import { site } from "@/data/site";
 import usePrefersReducedMotion from "@/lib/usePrefersReducedMotion";
 import { isLinkedInConfigured } from "@/lib/utils";
@@ -20,6 +26,9 @@ export default function Hero({ cvAvailable, profileAvailable }) {
     <section id="home" className="hero-glow relative overflow-hidden border-b border-edge">
       {!reducedMotion ? (
         <div className="pointer-events-none absolute inset-0 opacity-40">
+          <div className="absolute inset-0 opacity-50">
+            <Particles />
+          </div>
           <LightRays
             raysOrigin="top-right"
             raysColor="#C9A45C"
@@ -39,6 +48,9 @@ export default function Hero({ cvAvailable, profileAvailable }) {
         <div>
           <p className="text-xs font-semibold tracking-[0.26em] text-muted uppercase">
             {site.name} • {site.location}
+          </p>
+          <p className="mt-4 text-sm text-gold">
+            <RotatingText texts={site.positioning} />
           </p>
 
           <h1 className="mt-5 font-display text-[2.15rem] leading-[1.12] text-white sm:text-5xl lg:text-6xl">
@@ -77,10 +89,14 @@ export default function Hero({ cvAvailable, profileAvailable }) {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-            Multi-skilled professional with 5+ years of experience across office
-            administration, client services, digital marketing, IT support and
-            business operations, combining a Computer Science background with an
-            MSc in Project Management.
+            {reducedMotion ? (
+              "Multi-skilled professional with 5+ years of experience across office administration, client services, digital marketing, IT support and business operations, combining a Computer Science background with an MSc in Project Management."
+            ) : (
+              <TextType
+                text="Multi-skilled professional with 5+ years of experience across office administration, client services, digital marketing, IT support and business operations, combining a Computer Science background with an MSc in Project Management."
+                speed={12}
+              />
+            )}
           </p>
 
           <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
@@ -91,9 +107,11 @@ export default function Hero({ cvAvailable, profileAvailable }) {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Magnet disabled={reducedMotion} padding={40} magnetStrength={8}>
-              <a href="#experience" className="btn btn-primary">
-                View Experience
-              </a>
+              <StarBorder as="span" color="#C9A45C">
+                <a href="#experience" className="btn btn-primary border-0">
+                  View Experience
+                </a>
+              </StarBorder>
             </Magnet>
             <Magnet disabled={reducedMotion} padding={40} magnetStrength={8}>
               <DownloadCvButton available={cvAvailable} variant="secondary" />
@@ -135,7 +153,12 @@ export default function Hero({ cvAvailable, profileAvailable }) {
           </div>
         </div>
 
-        <ProfilePortrait available={profileAvailable} />
+        <div className="space-y-6">
+          <TiltedCard>
+            <ProfilePortrait available={profileAvailable} />
+          </TiltedCard>
+          <TrueFocus words={site.positioning} className="justify-center" />
+        </div>
       </div>
     </section>
   );

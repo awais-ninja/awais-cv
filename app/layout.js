@@ -4,7 +4,6 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
 import { site } from "@/data/site";
-import { hasCvPdf } from "@/lib/assets";
 import { getSiteUrl } from "@/lib/utils";
 import "./globals.css";
 
@@ -64,8 +63,6 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  const cvAvailable = hasCvPdf();
-
   return (
     <html lang="en-GB" className={`${sourceSans.variable} ${cormorant.variable} h-full`}>
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
@@ -74,7 +71,7 @@ export default function RootLayout({ children }) {
         </a>
         <JsonLd />
         <ClickSparkProvider>
-          <Navbar cvAvailable={cvAvailable} />
+          <Navbar />
           {children}
           <Footer />
         </ClickSparkProvider>

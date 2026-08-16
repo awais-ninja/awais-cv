@@ -4,6 +4,7 @@ import DownloadCvButton from "@/components/DownloadCvButton";
 import FadeContent from "@/components/react-bits/FadeContent";
 import Magnet from "@/components/react-bits/Magnet";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
+import StarBorder from "@/components/react-bits/StarBorder";
 import usePrefersReducedMotion from "@/lib/usePrefersReducedMotion";
 
 export default function RecruiterCta({ cvAvailable }) {
@@ -24,9 +25,11 @@ export default function RecruiterCta({ cvAvailable }) {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Magnet disabled={reducedMotion} padding={40} magnetStrength={8}>
-                <a href="#contact" className="btn btn-primary">
-                  Contact Me
-                </a>
+                <StarBorder as="span" color="#C9A45C">
+                  <a href="#contact" className="btn btn-primary border-0">
+                    Contact Me
+                  </a>
+                </StarBorder>
               </Magnet>
               <Magnet disabled={reducedMotion} padding={40} magnetStrength={8}>
                 <DownloadCvButton available={cvAvailable} variant="secondary" />

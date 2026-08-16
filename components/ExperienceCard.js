@@ -1,9 +1,10 @@
+import ElectricBorder from "@/components/react-bits/ElectricBorder";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
+
 export default function ExperienceCard({ role }) {
-  return (
-    <article
-      className={`card card-hover p-6 sm:p-7 ${
-        role.featured ? "border-gold/30 shadow-[0_0_0_1px_rgba(201,164,92,0.12)]" : ""
-      }`}
+  const card = (
+    <SpotlightCard
+      className={`h-full p-6 sm:p-7 ${role.featured ? "border-gold/30" : ""}`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -47,6 +48,12 @@ export default function ExperienceCard({ role }) {
           ))}
         </ul>
       ) : null}
-    </article>
+    </SpotlightCard>
   );
+
+  if (role.featured) {
+    return <ElectricBorder>{card}</ElectricBorder>;
+  }
+
+  return card;
 }
